@@ -1,5 +1,5 @@
 --[[
-Controller Overlay 1.3.0
+Controller Overlay 1.5.0
 Shows your controller on screen while you play, and hides it in menus, pauses and cutscenes.
 PES 2021 and SP Football Life (sider 7.3.0 or newer)
 
@@ -15,9 +15,9 @@ and switch modules (1) until you see Controller Overlay. Settings are kept in
 content\controller-overlay\settings.ini
 --]]
 
-local m = { version = "1.3.0" }
+local m = { version = "1.5.0" }
 
--- EA FC: on the right, a bit below the corner. No top left: the scoreboard is always there
+-- EA FC: same spot as in that game, on the right and below the corner. No top left: the scoreboard is always there
 local CORNERS = { "EA FC", "Top right", "Top center", "Bottom left", "Bottom right", "Bottom center" }
 local SHOW = { "While playing", "Whole match", "Always" }
 

@@ -40,7 +40,7 @@ Controllers: DualSense, DualSense Edge and DualShock 4 (USB or Bluetooth), and a
 Press **Space** to open the sider overlay and **1** until you see *Controller Overlay*. Then **9 / 0** choose a setting,
 **- / +** change it and **8** goes back to the default. They are saved in `content\controller-overlay\settings.ini`.
 
-The default position, *EA FC*, is on the right, a bit below the corner.
+The default position, *EA FC*, is the same spot EA FC uses. Set the size to 60 to get about the same size too.
 
 ## Your own skin
 Copy a folder inside `content\controller-overlay\skins`, edit the PNG files keeping their size and layout, and add the

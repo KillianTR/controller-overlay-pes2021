@@ -1,4 +1,4 @@
-CONTROLLER OVERLAY 1.3.0
+CONTROLLER OVERLAY 1.5.0
 created by Vznum
 
 Shows your controller on screen while you play a match, and hides it in menus, pauses,

@@ -249,14 +249,17 @@ static float ease(float v, float to, float dt, float t) { return to + (v - to) *
 
 static void stick(float cx, float cy, float x, float y, float press)
 {
-    // moves and leans the way it is pushed; clicking it in lights it up
+    // moved: turns white and leaves a gray one behind in its place. Clicked in: white and smaller
     float m = sqrtf(x * x + y * y);
     if (m < .06f) { x = y = m = 0; } else if (m > 1) { x /= m; y /= m; m = 1; }
-    float dx = m > 0 ? x / m : 0, dy = m > 0 ? y / m : 0, k = .10f * m, s = 100 * (1 - .06f * press);
+    float moved = fminf(1, fmaxf(0, (m - .06f) / .14f)), lit = fmaxf(moved, press);
+    float dx = m > 0 ? x / m : 0, dy = m > 0 ? y / m : 0, k = .08f * m, s = 100 * (1 - .16f * press);
     static const P2 C[4] = { { -1, -1 }, { 1, -1 }, { 1, 1 }, { -1, 1 } }; static const P2 UV[4] = { { 0, 0 }, { 1, 0 }, { 1, 1 }, { 0, 1 } };
     P2 p[4];
-    for (int i = 0; i < 4; i++) { float d = (C[i].x * dx + C[i].y * dy) * k; p[i] = { cx + x * 38 + (C[i].x - dx * d) * s, cy + y * 38 + (C[i].y - dy * d) * s }; }
-    quad(g_tex[L_STICK], p, UV, 1); quad(g_tex[L_STICK_ON], p, UV, press);
+    for (int i = 0; i < 4; i++) p[i] = { cx + C[i].x * 100, cy + C[i].y * 100 };
+    quad(g_tex[L_STICK], p, UV, moved); quad(g_tex[L_STICK_ON], p, UV, .45f * moved);
+    for (int i = 0; i < 4; i++) { float d = (C[i].x * dx + C[i].y * dy) * k; p[i] = { cx + x * 64 + (C[i].x - dx * d) * s, cy + y * 64 + (C[i].y - dy * d) * s }; }
+    quad(g_tex[L_STICK], p, UV, 1); quad(g_tex[L_STICK_ON], p, UV, lit);
 }
 
 static void trigger(float x0, float x1, float press)
@@ -389,8 +392,9 @@ API int co_frame(void* swapchain, int visible)
 
         // the finished controller goes on the screen pixel for pixel
         int corner = (int)g_set[S_CORNER]; float mx = floorf(H * g_set[S_MARGIN_X] / 100), my = floorf(H * g_set[S_MARGIN_Y] / 100);
-        // 0 = EA FC: on the right, below the corner. It has its own margins.
-        if (corner <= 0) { corner = 1; mx = floorf(H * .065f); my = floorf(H * .175f); }
+        // 0 = EA FC: same spot as in that game, measured from its center so it does not move with the size.
+        // Controllers bigger than the one in EA FC keep its margins and grow inwards.
+        if (corner <= 0) { corner = 1; mx = floorf(fmaxf(H * .072f, H * .159f - w / 2.f)); my = floorf(fmaxf(H * .183f, H * .235f - h / 2.f)); }
         float x = corner % 3 == 0 ? mx : corner % 3 == 1 ? W - w - mx : floorf((W - w) / 2), y = corner < 3 ? my : H - h - my;
         x = fmaxf(0, fminf(x, W - w)); y = fmaxf(0, fminf(y, H - h));
         g_n = g_nb = 0; static const P2 P[4] = { { 0, 0 }, { CW, 0 }, { CW, CH }, { 0, CH } }, UV[4] = { { 0, 0 }, { 1, 0 }, { 1, 1 }, { 0, 1 } };
